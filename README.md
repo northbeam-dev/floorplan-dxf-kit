@@ -1,8 +1,33 @@
 # floorplan-dxf-kit (v1.1.0)
 
-Zero-dependency Binary-Space Partitioning (BSP) architectural floor-plate packer, Bill-of-Materials (BOM) & flooring carton estimator, architectural blueprint scale calculator (`1/4" = 1'-0"` / `1:50`), and multi-layer AutoCAD `AC1009` (`.dxf`) generator for JavaScript, TypeScript, Node.js, Bun, and Cloudflare Workers.
+[![Live 2D/3D Web Studio](https://img.shields.io/badge/Live_Studio-freeaifloorplan.com-38bdf8?style=flat-square)](https://freeaifloorplan.com/?utm_source=github&utm_medium=readme_badge)
+[![AutoCAD DXF](https://img.shields.io/badge/Output-AutoCAD_AC1009_.DXF-0f172a?style=flat-square)](https://freeaifloorplan.com/templates?utm_source=github&utm_medium=readme_badge)
+[![Zero Dependencies](https://img.shields.io/badge/Zero_Dependencies-Node_%7C_Bun_%7C_Workers-10b981?style=flat-square)](./floorplan-dxf.mjs)
+[![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](./LICENSE)
 
-Built as the open-source geometry core behind **[FreeAIFloorPlan.com](https://freeaifloorplan.com)** — the free online AI 2D CAD Blueprint, 3D Isometric Cutaway & AutoCAD `.DXF` Floor Plan Generator.
+**Zero-dependency Binary-Space Partitioning (BSP) architectural floor-plate packer, construction BOM & flooring carton estimator, blueprint scale calculator (`1/4" = 1'-0"` / `1:50`), and 5-layer AutoCAD `AC1009` (`.dxf`) generator.**
+
+Built as the deterministic geometry core behind **[FreeAIFloorPlan.com](https://freeaifloorplan.com/?utm_source=github&utm_medium=intro)** — so generated floor plans have real zero-overlap walls, legible dimensions, and editable CAD layers instead of hallucinated blueprint pixels.
+
+```bash
+# Self-test, export a layered 40x60 Barndominium AutoCAD .DXF, and estimate BOM in 1 second
+node floorplan-dxf.mjs --self-test
+node floorplan-dxf.mjs --preset barndo-40x60 --out barndo-40x60.dxf
+node floorplan-dxf.mjs --preset barndo-40x60 --bom
+```
+
+### Geometry CLI (`floorplan-dxf-kit`) vs. Interactive Web Studio ([FreeAIFloorPlan.com](https://freeaifloorplan.com/?utm_source=github&utm_medium=compare))
+
+| Capability | Open-Source Kit (`floorplan-dxf-kit`) | [FreeAIFloorPlan Web Studio](https://freeaifloorplan.com/?utm_source=github&utm_medium=compare) (No Login Demo) |
+|---|---|---|
+| Deterministic BSP zero-overlap room packing & 5-layer `.DXF` (`WALLS`, `DOORS`, `WINDOWS`, `FURNITURE`, `ROOM_LABELS`) | ✅ Programmatic / Presets | ✅ Interactive + 1-click export |
+| Plain-English prompt & **napkin sketch / 2D photo → CAD** AI parser | — | ✅ Built-in Vision + LLM solver |
+| Interactive rotatable **3D Isometric Cutaway** & **Flux 3D renders** | — | ✅ Real-time browser viewer |
+| Imperial (`ft / sq ft`) ↔ Metric (`m / m²`) toggle + editable `.SVG` | ✅ Helper utilities | ✅ Live visual editor |
+| Framing / Drywall / +10% Waste Flooring Carton BOM estimator | ✅ CLI (`--bom`) | ✅ Downloadable CSV & calculator |
+
+> **Want to turn a rough sketch or plain-English room brief into 2D CAD + 3D cutaway right now (no login)?**
+> 👉 **[Launch Live 2D/3D Floor Plan Studio on FreeAIFloorPlan.com →](https://freeaifloorplan.com/?utm_source=github&utm_medium=hero_cta)**
 
 ## What's New in v1.1.0
 - **Built-in Architectural Presets (`--preset`)**: `ranch-1500` (50×30 open ranch), `barndo-40x60` (2,400 sq ft clear-span barndominium + 2-bay shop), and `compact-30x40` (1,200 sq ft 4-corner budget 3BR).
