@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// floorplan-dxf-kit v1.0.0 — Zero-dependency BSP Floor Plan Packer & Layered AutoCAD .DXF / .SVG Generator
+// floorplan-dxf-kit v1.1.0 — Zero-dependency BSP Floor Plan Packer, BOM Estimator, Scale Calculator & AutoCAD .DXF Generator
 // Companion open-source toolkit for https://freeaifloorplan.com
 
 import fs from "node:fs";
@@ -53,6 +53,36 @@ export function packRoomsBsp(rooms, envelopeW, envelopeH) {
   return out;
 }
 
+export function estimateBom({ envelopeWidthFt, envelopeDepthFt, rooms, wastePct = 10, boxSqFt = 20 }) {
+  const totalSqFt = envelopeWidthFt * envelopeDepthFt;
+  const exteriorWallLinearFt = Math.round(2 * (envelopeWidthFt + envelopeDepthFt));
+  const rawInteriorSum = rooms.reduce((s, r) => s + 2 * (r.width + r.height), 0);
+  const interiorWallLinearFt = Math.max(12, Math.round((rawInteriorSum - exteriorWallLinearFt) / 2));
+  const drywallSqFt = Math.round((interiorWallLinearFt * 2 + exteriorWallLinearFt) * 9 + totalSqFt);
+  const flooringOrderSqFt = Math.ceil(totalSqFt * (1 + wastePct / 100));
+  const flooringBoxes = Math.ceil(flooringOrderSqFt / Math.max(1, boxSqFt));
+  return {
+    totalSqFt,
+    totalSqM: Math.round(totalSqFt * 0.092903 * 10) / 10,
+    exteriorWallLinearFt,
+    interiorWallLinearFt,
+    drywallSqFt,
+    flooringOrderSqFt,
+    flooringBoxes,
+  };
+}
+
+export function convertArchitecturalScale(realFeet, scaleRatioDenominator = 48) {
+  const realInches = realFeet * 12;
+  const paperInches = realInches / scaleRatioDenominator;
+  return {
+    scale: `1:${scaleRatioDenominator}`,
+    realFeet,
+    paperInches: Math.round(paperInches * 1000) / 1000,
+    paperMm: Math.round(paperInches * 25.4 * 10) / 10,
+  };
+}
+
 export function generateDxf({ title = "Floor Plan", envelopeWidthFt, envelopeDepthFt, rooms }) {
   const lines = [];
   const push = (...vals) => vals.forEach((v) => lines.push(String(v)));
@@ -86,35 +116,90 @@ export function generateDxf({ title = "Floor Plan", envelopeWidthFt, envelopeDep
   return lines.join("\n");
 }
 
+export const PRESETS = {
+  "ranch-1500": {
+    title: "1500 sq ft Single-Story Open Ranch",
+    w: 50,
+    d: 30,
+    rooms: [
+      { name: "Open Great Room", weightSqFt: 340 },
+      { name: "Island Kitchen", weightSqFt: 215 },
+      { name: "Dining Nook", weightSqFt: 145 },
+      { name: "Primary Suite", weightSqFt: 245 },
+      { name: "Primary Bath", weightSqFt: 105 },
+      { name: "Bedroom 2", weightSqFt: 145 },
+      { name: "Bedroom 3", weightSqFt: 135 },
+      { name: "Shared Bath & Laundry", weightSqFt: 170 },
+    ],
+  },
+  "barndo-40x60": {
+    title: "40x60 Barndominium & 2-Bay Shop (2400 sq ft)",
+    w: 60,
+    d: 40,
+    rooms: [
+      { name: "2-Bay Workshop Garage", weightSqFt: 800 },
+      { name: "Vaulted Great Room", weightSqFt: 430 },
+      { name: "Chef Kitchen & Pantry", weightSqFt: 260 },
+      { name: "Primary Suite", weightSqFt: 260 },
+      { name: "Primary Bath", weightSqFt: 115 },
+      { name: "Bedroom 2", weightSqFt: 150 },
+      { name: "Bedroom 3 / Office", weightSqFt: 145 },
+      { name: "Mudroom Laundry Airlock", weightSqFt: 240 },
+    ],
+  },
+  "compact-30x40": {
+    title: "1200 sq ft (30x40) Budget 3BR House",
+    w: 40,
+    d: 30,
+    rooms: [
+      { name: "Living & Dining Core", weightSqFt: 320 },
+      { name: "L-Kitchen Peninsula", weightSqFt: 180 },
+      { name: "Primary Bedroom", weightSqFt: 210 },
+      { name: "Primary En-Suite", weightSqFt: 85 },
+      { name: "Bedroom 2", weightSqFt: 145 },
+      { name: "Bedroom 3", weightSqFt: 135 },
+      { name: "Shared Bath & Laundry", weightSqFt: 125 },
+    ],
+  },
+};
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2);
-  const rooms = packRoomsBsp(
-    [
-      { name: "Open Great Room", weightSqFt: 380 },
-      { name: "Chef Kitchen", weightSqFt: 230 },
-      { name: "Primary Suite", weightSqFt: 280 },
-      { name: "Primary Bath", weightSqFt: 115 },
-      { name: "Bedroom 2", weightSqFt: 165 },
-      { name: "Study / Office", weightSqFt: 155 },
-    ],
-    44,
-    30
-  );
-  const dxf = generateDxf({ title: "Sample 1320 sq ft Plan", envelopeWidthFt: 44, envelopeDepthFt: 30, rooms });
+  const presetIdx = args.indexOf("--preset");
+  const presetKey = presetIdx >= 0 && args[presetIdx + 1] ? args[presetIdx + 1] : "ranch-1500";
+  const preset = PRESETS[presetKey] || PRESETS["ranch-1500"];
+
+  const rooms = packRoomsBsp(preset.rooms, preset.w, preset.d);
+  const dxf = generateDxf({ title: preset.title, envelopeWidthFt: preset.w, envelopeDepthFt: preset.d, rooms });
+  const bom = estimateBom({ envelopeWidthFt: preset.w, envelopeDepthFt: preset.d, rooms });
 
   if (args.includes("--self-test")) {
-    if (!dxf.includes("AC1009") || !dxf.includes("ROOM_LABELS") || rooms.length !== 6) {
+    const scaleCheck = convertArchitecturalScale(40, 48);
+    if (
+      !dxf.includes("AC1009") ||
+      !dxf.includes("ROOM_LABELS") ||
+      rooms.length !== preset.rooms.length ||
+      bom.flooringBoxes <= 0 ||
+      Math.abs(scaleCheck.paperInches - 10) > 0.01
+    ) {
       console.error("Self-test failed");
       process.exit(1);
     }
-    console.log("PASS: floorplan-dxf-kit generated 6 zero-overlap rooms & valid AC1009 DXF");
+    console.log(
+      `PASS: floorplan-dxf-kit v1.1.0 generated ${rooms.length} zero-overlap rooms, BOM (${bom.flooringBoxes} boxes), 1:48 scale (${scaleCheck.paperInches} in), & valid AC1009 DXF`
+    );
+    process.exit(0);
+  }
+
+  if (args.includes("--bom")) {
+    console.log(JSON.stringify({ preset: presetKey, bom }, null, 2));
     process.exit(0);
   }
 
   const outIdx = args.indexOf("--out");
   if (outIdx >= 0 && args[outIdx + 1]) {
     fs.writeFileSync(args[outIdx + 1], dxf, "utf8");
-    console.log(`Wrote ${args[outIdx + 1]} (${dxf.length} bytes)`);
+    console.log(`Wrote ${args[outIdx + 1]} (${dxf.length} bytes) | Flooring boxes (+10%): ${bom.flooringBoxes}`);
   } else {
     console.log(dxf);
   }

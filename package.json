@@ -1,7 +1,7 @@
 {
   "name": "floorplan-dxf-kit",
-  "version": "1.0.0",
-  "description": "Zero-dependency Binary-Space Partitioning (BSP) architectural floor plan packer and layered AutoCAD .DXF generator.",
+  "version": "1.1.0",
+  "description": "Zero-dependency Binary-Space Partitioning (BSP) architectural floor plan packer, Bill-of-Materials estimator, architectural scale calculator, and layered AutoCAD .DXF generator.",
   "type": "module",
   "main": "floorplan-dxf.mjs",
   "bin": {
