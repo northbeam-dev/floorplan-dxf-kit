@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>floorplan-dxf-kit — Open-Source BSP Floor Plan Packer &amp; AutoCAD .DXF Serializer</title>
+    <meta
+      name="description"
+      content="Documentation and 2026 spatial accuracy benchmark for floorplan-dxf-kit: zero-dependency Binary-Space Partitioning (BSP) architectural floor-plate packer and AutoCAD AC1009 .DXF generator."
+    />
+    <link rel="canonical" href="https://northbeam-dev.github.io/floorplan-dxf-kit/" />
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.65;
+        color: #0f172a;
+        background: #f8fafc;
+        margin: 0;
+      }
+      header {
+        background: #0b1324;
+        color: #f8fafc;
+        padding: 3rem 1.25rem;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+      }
+      h1 { margin: 0.4rem 0 0.75rem; font-size: 2rem; line-height: 1.2; }
+      .tag {
+        display: inline-block;
+        background: rgba(56, 189, 248, 0.16);
+        color: #7dd3fc;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.25rem 0.7rem;
+        border-radius: 99px;
+      }
+      .cta-row { margin-top: 1.35rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      .btn {
+        display: inline-block;
+        padding: 0.65rem 1.15rem;
+        border-radius: 0.6rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+      .btn-primary { background: #38bdf8; color: #0b1324; }
+      .btn-ghost { border: 1px solid #334155; color: #e2e8f0; }
+      main { padding: 2.25rem 1.25rem 4rem; }
+      section {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.9rem;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      h2 { margin-top: 0; font-size: 1.3rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.75rem; }
+      th, td { border-bottom: 1px solid #e2e8f0; padding: 0.65rem 0.5rem; text-align: left; }
+      th { background: #f1f5f9; font-weight: 700; }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 1rem;
+        border-radius: 0.6rem;
+        overflow-x: auto;
+        font-size: 0.85rem;
+      }
+      a { color: #0284c7; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <span class="tag">MIT Open-Source · AC1009 AutoCAD DXF · Zero Dependencies</span>
+        <h1>floorplan-dxf-kit Documentation</h1>
+        <p>
+          Deterministic Binary-Space Partitioning (BSP) architectural floor-plate solver and layered AutoCAD
+          <code>.dxf</code> generator powering the interactive studio at
+          <a href="https://freeaifloorplan.com/" style="color:#38bdf8;font-weight:700">FreeAIFloorPlan.com</a>.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://freeaifloorplan.com/">Open Live 2D CAD &amp; 3D Studio →</a>
+          <a class="btn btn-ghost" href="https://github.com/northbeam-dev/floorplan-dxf-kit">View GitHub Repository</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section>
+        <h2>2026 Spatial Accuracy Benchmark (n = 50 Architectural Briefs)</h2>
+        <p>
+          Pure diffusion image wrappers frequently produce illegible OCR-garbled dimension text and overlapping walls.
+          Pairing LLM room programming with deterministic BSP packing achieves 100% zero-overlap wall topology and native CAD layer output.
+          Full methodology: <a href="https://freeaifloorplan.com/benchmark/2026-ai-floor-plan-benchmark">2026 AI Floor Plan Spatial Accuracy Benchmark</a>.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>LLM + BSP CAD (floorplan-dxf-kit)</th>
+              <th>Pure Diffusion Wrappers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Zero Wall Overlap / Gapless Footprint</td>
+              <td><strong>100.0% (50/50)</strong></td>
+              <td>38.0% (19/50)</td>
+            </tr>
+            <tr>
+              <td>Legible Room &amp; Dimension Text</td>
+              <td><strong>100.0% (Vector)</strong></td>
+              <td>14.0% (7/50)</td>
+            </tr>
+            <tr>
+              <td>Layered AutoCAD .DXF Output</td>
+              <td><strong>WALLS, DOORS, ROOM_LABELS</strong></td>
+              <td>Raster PNG/JPG only</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Quick CLI &amp; Programmatic Usage</h2>
+        <pre><code>git clone https://github.com/northbeam-dev/floorplan-dxf-kit.git
+cd floorplan-dxf-kit
+node floorplan-dxf.mjs --self-test
+node floorplan-dxf.mjs --out sample-house.dxf</code></pre>
+      </section>
+
+      <section>
+        <h2>Specialized Online Architectural Generators &amp; Tools</h2>
+        <ul>
+          <li><a href="https://freeaifloorplan.com/">Free AI 2D CAD &amp; 3D Floor Plan Generator</a></li>
+          <li><a href="https://freeaifloorplan.com/2d-to-3d-floor-plan-converter">2D to 3D Isometric Floor Plan Converter</a></li>
+          <li><a href="https://freeaifloorplan.com/restaurant-floor-plan-generator">AI Restaurant &amp; Commercial Kitchen CAD Generator</a></li>
+          <li><a href="https://freeaifloorplan.com/feng-shui-room-layout-generator">Bagua Feng Shui Living Room &amp; Apartment Layout AI</a></li>
+          <li><a href="https://freeaifloorplan.com/barndominium-and-garage-floor-plan-generator">Barndominium &amp; Shop-House Floor Plan Generator</a></li>
+          <li><a href="https://freeaifloorplan.com/calculator/home-construction-cost-calculator">2026 Home Construction &amp; Remodel Cost Calculator</a></li>
+          <li><a href="https://freeaifloorplan.com/chrome-extension">FreeAIFloorPlan Chrome MV3 Toolbar Extension</a></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
