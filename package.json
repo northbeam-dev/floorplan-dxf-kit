@@ -1,0 +1,28 @@
+{
+  "name": "floorplan-dxf-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency Binary-Space Partitioning (BSP) architectural floor plan packer and layered AutoCAD .DXF generator.",
+  "type": "module",
+  "main": "floorplan-dxf.mjs",
+  "bin": {
+    "floorplan-dxf": "./floorplan-dxf.mjs"
+  },
+  "scripts": {
+    "test": "node floorplan-dxf.mjs --self-test"
+  },
+  "homepage": "https://freeaifloorplan.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/northbeam-dev/floorplan-dxf-kit.git"
+  },
+  "keywords": [
+    "floor-plan",
+    "dxf",
+    "autocad",
+    "cad",
+    "architecture",
+    "svg",
+    "ai-floor-plan"
+  ],
+  "license": "MIT"
+}
