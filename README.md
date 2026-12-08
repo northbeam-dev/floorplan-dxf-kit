@@ -18,16 +18,15 @@ node floorplan-dxf.mjs --preset barndo-40x60 --bom
 
 ### Geometry CLI (`floorplan-dxf-kit`) vs. Interactive Web Studio ([FreeAIFloorPlan.com](https://freeaifloorplan.com/?utm_source=github&utm_medium=compare))
 
-| Capability | Open-Source Kit (`floorplan-dxf-kit`) | [FreeAIFloorPlan Web Studio](https://freeaifloorplan.com/?utm_source=github&utm_medium=compare) (No Login Demo) |
-|---|---|---|
-| Deterministic BSP zero-overlap room packing & 5-layer `.DXF` (`WALLS`, `DOORS`, `WINDOWS`, `FURNITURE`, `ROOM_LABELS`) | ✅ Programmatic / Presets | ✅ Interactive + 1-click export |
-| Plain-English prompt & **napkin sketch / 2D photo → CAD** AI parser | — | ✅ Built-in Vision + LLM solver |
-| Interactive rotatable **3D Isometric Cutaway** & **Flux 3D renders** | — | ✅ Real-time browser viewer |
-| Imperial (`ft / sq ft`) ↔ Metric (`m / m²`) toggle + editable `.SVG` | ✅ Helper utilities | ✅ Live visual editor |
-| Framing / Drywall / +10% Waste Flooring Carton BOM estimator | ✅ CLI (`--bom`) | ✅ Downloadable CSV & calculator |
+| Capability | Open-Source Kit (`floorplan-dxf-kit`) | [Free Web Studio](https://freeaifloorplan.com/?utm_source=github&utm_medium=compare) (2/day, No Login) | [Homeowner ($9.90) / Pro ($19/mo · $149/yr)](https://freeaifloorplan.com/pricing?utm_source=github&utm_medium=compare) |
+|---|---|---|---|
+| Deterministic BSP zero-overlap walls & 5-layer AC1009 `.DXF` (`WALLS`, `DOORS`, `WINDOWS`, `FURNITURE`, `ROOM_LABELS`) | ✅ Programmatic / Presets | ✅ [Inspect Free Sample .DXF](https://freeaifloorplan.com/sample-floorplan.dxf) | ✅ 1-click custom `.DXF` & `.SVG` |
+| Plain-English prompt & **napkin sketch / 2D photo → CAD** AI parser | — | ✅ Live 2D CAD preview | ✅ 4K (3840px) watermark-free PNG |
+| Interactive rotatable **3D Isometric Cutaway** & **Flux 3D renders** | — | ✅ 3D Isometric viewer | ✅ Priority Flux 3D photoreal renders |
+| Imperial (`ft / sq ft`) ↔ Metric (`m / m²`) toggle + framing/drywall BOM | ✅ CLI (`--bom`) | ✅ Built-in calculators | ✅ Full CSI BOM `.CSV` export |
 
-> **Want to turn a rough sketch or plain-English room brief into 2D CAD + 3D cutaway right now (no login)?**
-> 👉 **[Launch Live 2D/3D Floor Plan Studio on FreeAIFloorPlan.com →](https://freeaifloorplan.com/?utm_source=github&utm_medium=hero_cta)**
+> **Verify CAD compatibility before paying or launch the browser workbench with zero signup:**
+> 👉 **[Launch Live 2D/3D Floor Plan Studio →](https://freeaifloorplan.com/?utm_source=github&utm_medium=hero_cta)** · **[Download Free Sample 5-Layer .DXF →](https://freeaifloorplan.com/sample-floorplan.dxf)** · **[Pricing ($9.90 Pack · $19/mo · $149/yr) →](https://freeaifloorplan.com/pricing?utm_source=github&utm_medium=hero_cta)**
 
 ## What's New in v1.1.0
 - **Built-in Architectural Presets (`--preset`)**: `ranch-1500` (50×30 open ranch), `barndo-40x60` (2,400 sq ft clear-span barndominium + 2-bay shop), and `compact-30x40` (1,200 sq ft 4-corner budget 3BR).
