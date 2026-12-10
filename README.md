@@ -18,7 +18,7 @@ node floorplan-dxf.mjs --preset barndo-40x60 --bom
 
 ### Geometry CLI (`floorplan-dxf-kit`) vs. Interactive Web Studio ([FreeAIFloorPlan.com](https://freeaifloorplan.com/?utm_source=github&utm_medium=compare))
 
-| Capability | Open-Source Kit (`floorplan-dxf-kit`) | [Free Web Studio](https://freeaifloorplan.com/?utm_source=github&utm_medium=compare) (2/day, No Login) | [Homeowner ($9.90) / Pro ($19/mo · $149/yr)](https://freeaifloorplan.com/pricing?utm_source=github&utm_medium=compare) |
+| Capability | Open-Source Kit (`floorplan-dxf-kit`) | [Free Web Studio](https://freeaifloorplan.com/?utm_source=github&utm_medium=compare) (2/day, No Login) | [One-Time Packs ($9.90 / $39 DIY Kit) & Pro ($19/mo)](https://freeaifloorplan.com/pricing?utm_source=github&utm_medium=compare) |
 |---|---|---|---|
 | Deterministic BSP zero-overlap walls & 5-layer AC1009 `.DXF` (`WALLS`, `DOORS`, `WINDOWS`, `FURNITURE`, `ROOM_LABELS`) | ✅ Programmatic / Presets | ✅ [Inspect Free Sample .DXF](https://freeaifloorplan.com/sample-floorplan.dxf) | ✅ 1-click custom `.DXF` & `.SVG` |
 | Plain-English prompt & **napkin sketch / 2D photo → CAD** AI parser | — | ✅ Live 2D CAD preview | ✅ 4K (3840px) watermark-free PNG |
@@ -26,7 +26,7 @@ node floorplan-dxf.mjs --preset barndo-40x60 --bom
 | Imperial (`ft / sq ft`) ↔ Metric (`m / m²`) toggle + framing/drywall BOM | ✅ CLI (`--bom`) | ✅ Built-in calculators | ✅ Full CSI BOM `.CSV` export |
 
 > **Verify CAD compatibility before paying or launch the browser workbench with zero signup:**
-> 👉 **[Launch Live 2D/3D Floor Plan Studio →](https://freeaifloorplan.com/?utm_source=github&utm_medium=hero_cta)** · **[Download Free Sample 5-Layer .DXF →](https://freeaifloorplan.com/sample-floorplan.dxf)** · **[Pricing ($9.90 Pack · $19/mo · $149/yr) →](https://freeaifloorplan.com/pricing?utm_source=github&utm_medium=hero_cta)**
+> 👉 **[Launch Live 2D/3D Floor Plan Studio →](https://freeaifloorplan.com/?utm_source=github&utm_medium=hero_cta)** · **[Sketch-to-CAD →](https://freeaifloorplan.com/ai-floor-plan-from-image?utm_source=github&utm_medium=hero_cta)** · **[Fire Evacuation Plans →](https://freeaifloorplan.com/fire-evacuation-plan-maker?utm_source=github&utm_medium=hero_cta)** · **[Sample R12 5-Layer .DXF →](https://freeaifloorplan.com/sample-floorplan.dxf)** · **[Pricing ($9.90 / $39 Kit · $19/mo) →](https://freeaifloorplan.com/pricing?utm_source=github&utm_medium=hero_cta)** · **[v2.0 Changelog →](https://freeaifloorplan.com/changelog)**
 
 ## What's New in v1.1.0
 - **Built-in Architectural Presets (`--preset`)**: `ranch-1500` (50×30 open ranch), `barndo-40x60` (2,400 sq ft clear-span barndominium + 2-bay shop), and `compact-30x40` (1,200 sq ft 4-corner budget 3BR).
